@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вероника Апостолова · Студио за мигли и вежди</title>
+<meta name="claude:search" content="Landing page for Veronika Apostolova, a lash and brow studio. Visitors read about lash lift, brow lamination and brow shaping services in Bulgarian or English, see the studio's rose-gold branding, and book an appointment through Instagram. The page is a soft rose-and-champagne one-pager with serif headlines, also known as a beauty salon website.">
+<meta name="description" content="Вероника Апостолова · Студио за мигли и вежди. Ламиниране на мигли и вежди, оформяне на вежди. Запазете час в Instagram @va.shineroom. | Veronika Apostolova · Lash &amp; Brow Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Rose Ashes palette, drawn from the studio logo */
+  --champagne:#f7ece6;      /* page background: warm satin */
+  --blush:#f0dcd3;          /* panel background */
+  --rose-ash:#b28079;       /* primary accent: rose ashes */
+  --rose-deep:#8f5f5b;      /* hover / strong accent */
+  --espresso:#3a2723;       /* ink: near-black brown */
+  --cocoa:#6d534c;          /* secondary text */
+  --gold-line:#c9937b;      /* fine metallic rules */
+  /* layout idea: narrow centered column, satin bands alternating champagne/blush, hairline rose-gold rules */
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:"Jost","Avenir Next","Segoe UI",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  background:var(--champagne);
+  color:var(--espresso);
+  font-family:var(--font-body);
+  font-weight:300;
+  line-height:1.7;
+  font-size:1.0625rem;
+}
+img{max-width:100%;display:block}
+a{color:var(--rose-deep)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(247,236,230,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(201,147,123,.35);
+}
+.nav{
+  max-width:1060px;margin:0 auto;padding:.9rem 1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.nav .monogram{
+  font-family:var(--font-display);font-weight:600;font-size:1.45rem;
+  letter-spacing:.12em;text-decoration:none;color:var(--espresso);
+}
+.nav .monogram span{color:var(--rose-ash)}
+.nav-right{display:flex;align-items:center;gap:1.6rem}
+.nav ul{display:flex;gap:1.6rem;list-style:none;flex-wrap:wrap;justify-content:flex-end}
+.nav ul a{
+  text-decoration:none;color:var(--cocoa);
+  font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+}
+.nav ul a:hover{color:var(--rose-deep)}
+.lang-dd{position:relative}
+.lang-btn{
+  font-family:var(--font-body);font-size:.75rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--rose-deep);background:transparent;
+  border:1px solid var(--gold-line);border-radius:999px;
+  padding:.35rem .9rem .35rem 1rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.45rem;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.lang-btn:hover{background:var(--rose-ash);border-color:var(--rose-ash);color:#fdf7f3}
+.lang-btn .chev{
+  width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;
+  border-top:5px solid currentColor;
+  transition:transform .2s;
+}
+.lang-dd.open .lang-btn .chev{transform:rotate(180deg)}
+.nav .lang-dd .lang-menu{
+  position:absolute;right:0;top:calc(100% + 10px);
+  min-width:160px;padding:.45rem;margin:0;list-style:none;
+  background:var(--champagne);
+  border:1px solid rgba(201,147,123,.5);border-radius:14px;
+  box-shadow:0 16px 40px rgba(143,95,91,.28);
+  display:none;
+}
+.nav .lang-dd.open .lang-menu{display:grid;gap:2px}
+.lang-menu button{
+  width:100%;text-align:left;cursor:pointer;
+  font-family:var(--font-body);font-size:.82rem;font-weight:400;
+  letter-spacing:.06em;color:var(--espresso);
+  background:transparent;border:0;border-radius:9px;
+  padding:.5rem .8rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+}
+.lang-menu button:hover{background:var(--blush)}
+.lang-menu button .check{visibility:hidden;color:var(--rose-deep);font-size:.9em}
+.lang-menu button[aria-selected="true"]{color:var(--rose-deep);font-weight:500}
+.lang-menu button[aria-selected="true"] .check{visibility:visible}
+@media (max-width:620px){
+  .nav-right{gap:1rem}
+  .nav ul{gap:1rem}
+  .nav ul li.hide-s{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 10%, rgba(201,147,123,.25), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 15% 90%, rgba(178,128,121,.18), transparent 60%),
+    var(--champagne);
+  border-bottom:1px solid rgba(201,147,123,.3);
+}
+.hero-inner{
+  max-width:1060px;margin:0 auto;padding:4rem 1rem 4.5rem;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;
+}
+@media (max-width:820px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 1rem;text-align:center}
+  .hero-logo{order:-1;margin:0 auto}
+}
+.eyebrow{
+  font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--rose-deep);margin-bottom:1.1rem;
+}
+h1{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(2.4rem,5.4vw,3.9rem);
+  line-height:1.12;text-wrap:balance;margin-bottom:1.2rem;
+}
+h1 em{font-style:italic;color:var(--rose-ash)}
+.hero p.lead{max-width:30rem;color:var(--cocoa);margin-bottom:2rem}
+@media (max-width:820px){.hero p.lead{margin-left:auto;margin-right:auto}}
+.hero-logo{
+  width:min(380px,80vw);
+  border-radius:50%;
+  box-shadow:0 24px 60px rgba(143,95,91,.35), 0 4px 16px rgba(58,39,35,.15);
+}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap}
+@media (max-width:820px){.btn-row{justify-content:center}}
+.btn{
+  display:inline-block;padding:.85rem 2.1rem;border-radius:999px;
+  font-family:var(--font-body);font-size:.82rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--rose-ash),var(--rose-deep));
+  color:#fdf7f3;border:1px solid transparent;
+}
+.btn-primary:hover{background:var(--rose-deep)}
+.btn-ghost{
+  background:transparent;color:var(--rose-deep);
+  border:1px solid var(--gold-line);
+}
+.btn-ghost:hover{border-color:var(--rose-deep);color:var(--espresso)}
+
+/* ---------- shared section bits ---------- */
+section{padding:4.5rem 1rem}
+.wrap{max-width:1060px;margin:0 auto}
+.section-head{text-align:center;max-width:38rem;margin:0 auto 3rem}
+h2{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(1.9rem,3.6vw,2.6rem);text-wrap:balance;margin-bottom:.8rem;
+}
+.section-head p{color:var(--cocoa)}
+.rule{
+  width:72px;height:1px;background:var(--gold-line);
+  margin:1.1rem auto 0;position:relative;
+}
+.rule::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--rose-ash);
+}
+
+/* ---------- services ---------- */
+.services{background:var(--blush)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+@media (max-width:820px){.cards{grid-template-columns:1fr}}
+.card{
+  background:var(--champagne);
+  border:1px solid rgba(201,147,123,.4);
+  border-radius:18px;
+  padding:2.2rem 1.8rem;
+  display:flex;flex-direction:column;gap:.9rem;
+  transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(143,95,91,.22)}
+.card svg{width:56px;height:34px}
+.card h3{
+  font-family:var(--font-display);font-weight:600;font-size:1.5rem;
+}
+.card p{color:var(--cocoa);font-size:.98rem}
+.card .meta{
+  margin-top:auto;padding-top:1rem;
+  border-top:1px solid rgba(201,147,123,.4);
+  font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep);
+}
+
+/* ---------- about ---------- */
+.about-inner{
+  max-width:1060px;margin:0 auto;
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center;
+}
+@media (max-width:820px){.about-inner{grid-template-columns:1fr}}
+.about-img{
+  border-radius:18px;
+  box-shadow:0 24px 60px rgba(143,95,91,.3);
+}
+.about h2{text-align:left}
+.about p{color:var(--cocoa);margin-bottom:1rem;max-width:34rem}
+.about ul{
+  list-style:none;margin:1.4rem 0 0;display:grid;gap:.7rem;
+}
+.about li{
+  padding-left:1.5rem;position:relative;color:var(--espresso);
+}
+.about li::before{
+  content:"";position:absolute;left:0;top:.62em;
+  width:8px;height:8px;transform:rotate(45deg);
+  background:var(--rose-ash);
+}
+
+/* ---------- visit ---------- */
+.visit{background:var(--blush)}
+.visit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;text-align:center}
+@media (max-width:820px){.visit-grid{grid-template-columns:1fr}}
+.visit-item h3{
+  font-family:var(--font-display);font-weight:600;font-size:1.3rem;margin-bottom:.4rem;
+}
+.visit-item p{color:var(--cocoa);font-size:.95rem}
+.visit-item .num{
+  font-family:var(--font-display);font-size:2.2rem;color:var(--rose-ash);
+  line-height:1;margin-bottom:.6rem;font-style:italic;
+}
+
+/* ---------- instagram cta ---------- */
+.insta{
+  text-align:center;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 110%, rgba(178,128,121,.22), transparent 65%),
+    var(--champagne);
+}
+.insta .handle{
+  font-family:var(--font-display);font-style:italic;
+  font-size:clamp(1.5rem,3.2vw,2.1rem);color:var(--rose-deep);
+  text-decoration:none;display:inline-block;margin:.6rem 0 1.8rem;
+}
+.insta .handle:hover{color:var(--espresso)}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:1px solid rgba(201,147,123,.35);
+  padding:2rem 1rem;text-align:center;
+  font-size:.85rem;color:var(--cocoa);
+}
+footer .foot-mono{
+  font-family:var(--font-display);font-weight:600;letter-spacing:.14em;
+  font-size:1.1rem;color:var(--espresso);margin-bottom:.3rem;
+}
+footer .foot-mono span{color:var(--rose-ash)}
+footer a{color:var(--rose-deep);text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="monogram" href="#top">V<span>A</span></a>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#services" data-i18n="nav_services">Услуги</a></li>
+        <li class="hide-s"><a href="#about" data-i18n="nav_studio">Студиото</a></li>
+        <li class="hide-s"><a href="#visit" data-i18n="nav_visit">Посещението</a></li>
+        <li><a href="https://www.instagram.com/va.shineroom" target="_blank" rel="noopener" data-i18n="nav_book">Запази час</a></li>
+      </ul>
+      <div class="lang-dd" id="lang-dd">
+        <button class="lang-btn" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Език / Language"><span id="lang-label">БГ</span><span class="chev" aria-hidden="true"></span></button>
+        <ul class="lang-menu" id="lang-menu" role="listbox" aria-label="Език / Language">
+          <li role="presentation"><button type="button" role="option" data-lang="bg" aria-selected="true">Български <span class="check" aria-hidden="true">✓</span></button></li>
+          <li role="presentation"><button type="button" role="option" data-lang="en" aria-selected="false">English <span class="check" aria-hidden="true">✓</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow" data-i18n="hero_eyebrow">Студио за мигли и вежди</p>
+        <h1 data-i18n="hero_title">Събуди се с поглед, който е <em>вече готов</em></h1>
+        <p class="lead" data-i18n="hero_lead">Ламиниране на мигли, ламиниране на вежди и прецизно оформяне от Вероника Апостолова. Мек, естествен резултат, съобразен с твоите очи, а не с шаблон.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://www.instagram.com/va.shineroom" target="_blank" rel="noopener" data-i18n="hero_cta">Запази час в Instagram</a>
+          <a class="btn btn-ghost" href="#services" data-i18n="hero_cta2">Виж услугите</a>
+        </div>
+      </div>
+      <img class="hero-logo" id="hero-logo" src="veronika_apostolova.jpg" alt="Лого на студио за мигли и вежди Вероника Апостолова: монограм VA в розово злато с извивка от мигли">
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="services_title">Нашите услуги</h2>
+        <p data-i18n="services_sub">Всяко посещение започва с консултация, за да бъдат извивката, формата и цветът съобразени с твоите черти.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <svg viewBox="0 0 56 34" fill="none" stroke="#b28079" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 26 Q28 8 52 26"/>
+            <path d="M10 24 Q12 15 16 10"/><path d="M19 21 Q22 11 27 6"/><path d="M29 20 Q33 10 39 6"/><path d="M39 22 Q44 14 49 11"/>
+          </svg>
+          <h3 data-i18n="s1_title">Ламиниране на мигли</h3>
+          <p data-i18n="s1_text">Твоите естествени мигли, повдигнати от корена и фиксирани за седмици напред. В комбинация с боядисване постигаш отворен поглед без спирала, който издържа на сън, душ и тренировки.</p>
+          <p class="meta" data-i18n="s1_meta">≈ 60 мин · трае 6–8 седмици</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 56 34" fill="none" stroke="#b28079" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 24 Q28 14 50 22"/>
+            <path d="M12 23 L14 12"/><path d="M20 21 L23 10"/><path d="M28 20 L30 9"/><path d="M36 20 L39 10"/><path d="M43 21 L46 13"/>
+          </svg>
+          <h3 data-i18n="s2_title">Ламиниране на вежди</h3>
+          <p data-i18n="s2_text">Космите се изглаждат, повдигат и фиксират за по-плътна и подредена форма. Идеално за непокорни вежди или редки участъци, които предпочиташ да срешеш нагоре, вместо да запълваш.</p>
+          <p class="meta" data-i18n="s2_meta">≈ 60 мин · трае 4–6 седмици</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 56 34" fill="none" stroke="#b28079" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 22 Q16 10 30 11 Q44 12 50 17 Q40 16 30 17 Q16 18 6 22 Z"/>
+          </svg>
+          <h3 data-i18n="s3_title">Оформяне на вежди</h3>
+          <p data-i18n="s3_text">Измерване, прецизно оформяне и боядисване по желание: чиста извивка, съобразена с костната структура, и честен съвет какво да оставиш да расте и какво да премахнеш.</p>
+          <p class="meta" data-i18n="s3_meta">≈ 30 мин · освежаване на 3–4 седмици</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <img class="about-img" id="about-img" src="veronika_apostolova_2.jpg" alt="Близък кадър на ламинирани вежди и повдигнати мигли до емблемата на студиото на Вероника Апостолова">
+      <div>
+        <h2 data-i18n="about_title">Един спокоен час само за теб</h2>
+        <p data-i18n="about_p1">Студиото е тихо и спокойно място: по един клиент, мека светлина и стол, в който спокойно може да заспиш. Вероника работи с нежни професионални продукти и отделя време да проучи формата на окото ти, преди да докосне и една мигла.</p>
+        <p data-i18n="about_p2">Целта никога не е драматична промяна. Това си ти, с довършен вид: вежди, които рамкират, мигли, които отварят погледа, и сутрини, в които не ти трябва нищо повече.</p>
+        <ul>
+          <li data-i18n="about_li1">Лична консултация преди всяка процедура</li>
+          <li data-i18n="about_li2">Нежни формули, тест за чувствителност при желание</li>
+          <li data-i18n="about_li3">Съвети за грижа, които лесно се спазват</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="visit_title">Посещението стъпка по стъпка</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-item">
+          <div class="num">1</div>
+          <h3 data-i18n="v1_title">Запази час</h3>
+          <p data-i18n="v1_text">Пиши в Instagram коя услуга желаеш и кои часове са ти удобни. Ще получиш потвърден час и кратки указания за подготовка.</p>
+        </div>
+        <div class="visit-item">
+          <div class="num">2</div>
+          <h3 data-i18n="v2_title">Отпусни се</h3>
+          <p data-i18n="v2_text">Ела с чисти очи и вежди, без грим. После не прави нищо. Повечето процедури отнемат под час, а почивката със затворени очи е част от задачата.</p>
+        </div>
+        <div class="visit-item">
+          <div class="num">3</div>
+          <h3 data-i18n="v3_title">Сияй</h3>
+          <p data-i18n="v3_text">Пази миглите и веждите сухи през първите 24 часа, а после се наслаждавай на седмици готов поглед. Едно срешване сутрин е цялата поддръжка.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram CTA -->
+  <section class="insta" id="book">
+    <div class="wrap">
+      <h2 data-i18n="insta_title">Готови сме, когато и ти си</h2>
+      <p data-i18n="insta_sub">Запазване на час, последни резултати и свободни часове. Всичко е в Instagram.</p>
+      <a class="handle" href="https://www.instagram.com/va.shineroom" target="_blank" rel="noopener">@va.shineroom</a>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="https://www.instagram.com/va.shineroom" target="_blank" rel="noopener" data-i18n="insta_cta">Пиши ни за час</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-mono">V<span>A</span></div>
+  <p data-i18n="foot_name">Вероника Апостолова · Студио за мигли и вежди</p>
+  <p><a href="https://www.instagram.com/va.shineroom" target="_blank" rel="noopener">Instagram: @va.shineroom</a></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var I18N = {
+    bg: {
+      _title: "Вероника Апостолова · Студио за мигли и вежди",
+      _label: "БГ",
+      _heroAlt: "Лого на студио за мигли и вежди Вероника Апостолова: монограм VA в розово злато с извивка от мигли",
+      _aboutAlt: "Близък кадър на ламинирани вежди и повдигнати мигли до емблемата на студиото на Вероника Апостолова",
+      nav_services: "Услуги",
+      nav_studio: "Студиото",
+      nav_visit: "Посещението",
+      nav_book: "Запази час",
+      hero_eyebrow: "Студио за мигли и вежди",
+      hero_title: "Събуди се с поглед, който е <em>вече готов</em>",
+      hero_lead: "Ламиниране на мигли, ламиниране на вежди и прецизно оформяне от Вероника Апостолова. Мек, естествен резултат, съобразен с твоите очи, а не с шаблон.",
+      hero_cta: "Запази час в Instagram",
+      hero_cta2: "Виж услугите",
+      services_title: "Нашите услуги",
+      services_sub: "Всяко посещение започва с консултация, за да бъдат извивката, формата и цветът съобразени с твоите черти.",
+      s1_title: "Ламиниране на мигли",
+      s1_text: "Твоите естествени мигли, повдигнати от корена и фиксирани за седмици напред. В комбинация с боядисване постигаш отворен поглед без спирала, който издържа на сън, душ и тренировки.",
+      s1_meta: "≈ 60 мин · трае 6–8 седмици",
+      s2_title: "Ламиниране на вежди",
+      s2_text: "Космите се изглаждат, повдигат и фиксират за по-плътна и подредена форма. Идеално за непокорни вежди или редки участъци, които предпочиташ да срешеш нагоре, вместо да запълваш.",
+      s2_meta: "≈ 60 мин · трае 4–6 седмици",
+      s3_title: "Оформяне на вежди",
+      s3_text: "Измерване, прецизно оформяне и боядисване по желание: чиста извивка, съобразена с костната структура, и честен съвет какво да оставиш да расте и какво да премахнеш.",
+      s3_meta: "≈ 30 мин · освежаване на 3–4 седмици",
+      about_title: "Един спокоен час само за теб",
+      about_p1: "Студиото е тихо и спокойно място: по един клиент, мека светлина и стол, в който спокойно може да заспиш. Вероника работи с нежни професионални продукти и отделя време да проучи формата на окото ти, преди да докосне и една мигла.",
+      about_p2: "Целта никога не е драматична промяна. Това си ти, с довършен вид: вежди, които рамкират, мигли, които отварят погледа, и сутрини, в които не ти трябва нищо повече.",
+      about_li1: "Лична консултация преди всяка процедура",
+      about_li2: "Нежни формули, тест за чувствителност при желание",
+      about_li3: "Съвети за грижа, които лесно се спазват",
+      visit_title: "Посещението стъпка по стъпка",
+      v1_title: "Запази час",
+      v1_text: "Пиши в Instagram коя услуга желаеш и кои часове са ти удобни. Ще получиш потвърден час и кратки указания за подготовка.",
+      v2_title: "Отпусни се",
+      v2_text: "Ела с чисти очи и вежди, без грим. После не прави нищо. Повечето процедури отнемат под час, а почивката със затворени очи е част от задачата.",
+      v3_title: "Сияй",
+      v3_text: "Пази миглите и веждите сухи през първите 24 часа, а после се наслаждавай на седмици готов поглед. Едно срешване сутрин е цялата поддръжка.",
+      insta_title: "Готови сме, когато и ти си",
+      insta_sub: "Запазване на час, последни резултати и свободни часове. Всичко е в Instagram.",
+      insta_cta: "Пиши ни за час",
+      foot_name: "Вероника Апостолова · Студио за мигли и вежди"
+    },
+    en: {
+      _title: "Veronika Apostolova · Lash & Brow Studio",
+      _label: "EN",
+      _heroAlt: "Veronika Apostolova Lash & Brow Studio logo: rose-gold VA monogram with a lash flourish",
+      _aboutAlt: "Close-up of laminated brows and lifted lashes beside the Veronika Apostolova studio emblem",
+      nav_services: "Services",
+      nav_studio: "The Studio",
+      nav_visit: "Your Visit",
+      nav_book: "Book",
+      hero_eyebrow: "Lash & Brow Studio",
+      hero_title: "Wake up with eyes that are <em>already done</em>",
+      hero_lead: "Lash lifts, brow lamination and precision brow shaping by Veronika Apostolova. Soft, natural results tailored to your eyes, not a template.",
+      hero_cta: "Book on Instagram",
+      hero_cta2: "View services",
+      services_title: "Signature services",
+      services_sub: "Every appointment begins with a consultation, so the curl, shape and tint are matched to your features.",
+      s1_title: "Lash Lift",
+      s1_text: "Your natural lashes, curled from the root and set for weeks. Paired with a tint, it gives an open-eye, mascara-free look that survives sleep, showers and workouts.",
+      s1_meta: "≈ 60 min · lasts 6–8 weeks",
+      s2_title: "Brow Lamination",
+      s2_text: "Brow hairs are smoothed, lifted and set in place for a fuller, feathered shape. Ideal for unruly brows or thin spots you would rather brush up than fill in.",
+      s2_meta: "≈ 60 min · lasts 4–6 weeks",
+      s3_title: "Brow Shaping",
+      s3_text: "Mapping, precision shaping and optional tint: a clean arch built around your bone structure, with honest advice on what to grow out and what to remove.",
+      s3_meta: "≈ 30 min · refresh every 3–4 weeks",
+      about_title: "A quiet hour, just for you",
+      about_p1: "The studio is a calm, unhurried space: one client at a time, soft light, and a chair you may genuinely fall asleep in. Veronika works with gentle, professional-grade products and takes the time to study your eye shape before a single lash is touched.",
+      about_p2: "The goal is never a dramatic transformation. It is you, polished: brows that frame, lashes that open the eye, and mornings that need nothing more.",
+      about_li1: "Personal consultation before every treatment",
+      about_li2: "Gentle formulas, patch tests on request",
+      about_li3: "Aftercare guidance you can actually follow",
+      visit_title: "Your visit, step by step",
+      v1_title: "Book",
+      v1_text: "Send a message on Instagram with the service you would like and a few times that suit you. You will get a confirmed slot and simple prep notes.",
+      v2_title: "Relax",
+      v2_text: "Arrive with clean, makeup-free eyes and brows. Then do nothing at all. Most treatments take under an hour, and resting your eyes is part of the job.",
+      v3_title: "Glow",
+      v3_text: "Keep lashes and brows dry for the first 24 hours, then enjoy weeks of waking up ready. A brush-through each morning is all the upkeep they need.",
+      insta_title: "Ready when you are",
+      insta_sub: "Bookings, recent work and availability all live on Instagram.",
+      insta_cta: "Message to book",
+      foot_name: "Veronika Apostolova · Lash & Brow Studio"
+    }
+  };
+
+  var current = "bg";
+  try {
+    var saved = localStorage.getItem("va-lang");
+    if (saved === "en" || saved === "bg") current = saved;
+  } catch (e) {}
+
+  var dd = document.getElementById("lang-dd");
+  var toggle = document.getElementById("lang-toggle");
+  var label = document.getElementById("lang-label");
+  var options = document.querySelectorAll("#lang-menu [data-lang]");
+
+  function apply(lang) {
+    var dict = I18N[lang];
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (dict[key] !== undefined) nodes[i].innerHTML = dict[key];
+    }
+    document.documentElement.lang = lang;
+    document.title = dict._title;
+    document.getElementById("hero-logo").alt = dict._heroAlt;
+    document.getElementById("about-img").alt = dict._aboutAlt;
+    label.textContent = dict._label;
+    for (var j = 0; j < options.length; j++) {
+      options[j].setAttribute("aria-selected", options[j].getAttribute("data-lang") === lang ? "true" : "false");
+    }
+    current = lang;
+    try { localStorage.setItem("va-lang", lang); } catch (e) {}
+  }
+
+  function setOpen(open) {
+    dd.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  toggle.addEventListener("click", function () {
+    setOpen(!dd.classList.contains("open"));
+  });
+
+  for (var k = 0; k < options.length; k++) {
+    options[k].addEventListener("click", function () {
+      apply(this.getAttribute("data-lang"));
+      setOpen(false);
+      toggle.focus();
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!dd.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  if (current !== "bg") apply(current);
+
+  // In-page links scroll without writing #section into the URL,
+  // so reopening or refreshing the page always starts at the top.
+  var anchors = document.querySelectorAll('a[href^="#"]');
+  for (var m = 0; m < anchors.length; m++) {
+    anchors[m].addEventListener("click", function (e) {
+      var target = document.getElementById(this.getAttribute("href").slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView();
+      }
+    });
+  }
+  if (location.hash) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+
+</body>
+</html>
